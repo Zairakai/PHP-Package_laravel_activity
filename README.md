@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://gitlab.com/zairakai/php-packages/laravel-activity/-/raw/main/assets/icon.png" alt="Laravel Activity" width="160">
+  <img src="https://gitlab.com/zairakai/php-packages/laravel-activity/-/raw/main/assets/banner.png" alt="Laravel Activity: the history of the pivot tables of Eloquent relations" width="720">
 </p>
 
 # zairakai/laravel-activity
@@ -21,8 +21,6 @@
 
 Activity logs for the changes of Eloquent many-to-many relationships, built on [Spatie Laravel Activity Log](https://github.com/spatie/laravel-activitylog).
 
-**Documentation: [laravel-activity-a54436.gitlab.io][docs]**
-
 ---
 
 ## Features
@@ -33,9 +31,9 @@ Activity logs for the changes of Eloquent many-to-many relationships, built on [
 - **Safe**: sensitive columns (`password`, `token`…) are never logged, and nothing is logged when nothing changes.
 - **`TraceActivities` trait**: the entries a model caused, the ones on it, and the ones where it is on the other side of a relation.
 
-## Requirements
+## Documentation
 
-PHP 8.4 or higher, Laravel 12 or 13, and `spatie/laravel-activitylog` 5 (installed with the package, with its `activity_log` table migrated: Spatie ships no migration for a table of an older version, see [its upgrade guide][activitylog-upgrading]).
+The [documentation site][docs] has the guides (the requirements, the configuration and the usage, with what an entry contains) and the reference of the classes, read from the source.
 
 ## Install
 
@@ -43,82 +41,6 @@ PHP 8.4 or higher, Laravel 12 or 13, and `spatie/laravel-activitylog` 5 (install
 composer require zairakai/laravel-activity
 php artisan vendor:publish --tag=laravel-activity-config   # optional
 ```
-
-## Configuration
-
-The package has one optional config file, `config/laravel-activity.php`.
-
-| Key | Role |
-| --- | --- |
-| `log_name` | log of the entries (`pivot` by default, `ACTIVITY_PIVOT_LOG_NAME`), `null` for the default log of Spatie |
-| `hidden_columns` | columns of the pivot tables never written in the log (`password`, `remember_token`, `token`, `api_token`, `secret` by default) |
-| `use_pivot_hidden` | `true` by default (`ACTIVITY_PIVOT_USE_HIDDEN`): also leave out the `$hidden` of the pivot model (`->using(RoleUser::class)`) |
-
-## Usage
-
-```php
-$user->roles()
-    ->activity()
-    ->by(auth()->user())
-    ->withMessage('Assigned roles')
-    ->sync([1, 2, 3]);
-
-$user->tags()->activity()->attach(5);
-$user->tags()->activity()->detach(5);
-```
-
-<details>
-<summary>What an entry contains</summary>
-
-One entry per operation. The subject is the parent model, the `event` is the operation (`attached`, `detached`, `synced`, `synced_without_detaching`, `toggled`, `updated_pivot`), the `properties` hold the relation, the pivot table and the type of the related model, and `attribute_changes` hold the pivot rows before (`old`) and after (`attributes`), by ID of the related model, only for the rows that changed. Detaching the role 3 from the user 1:
-
-```json
-{
-    "event": "detached",
-    "log_name": "pivot",
-    "description": "Detached 1 role",
-    "properties": {
-        "relation": "roles",
-        "table": "role_user",
-        "related_type": "App\\Models\\Role"
-    },
-    "attribute_changes": {
-        "old": { "3": { "user_id": 1, "role_id": 3, "granted_by": "System" } },
-        "attributes": []
-    }
-}
-```
-
-An attached row is only in `attributes`, a detached one only in `old` (with all its columns, so it can be restored), a modified one in both.
-
-</details>
-
-<details>
-<summary>Causer, message, log and columns</summary>
-
-- `->by($model)`, `->by($id)` and `->byAnonymous()` work as in Spatie (`causedBy()` and `causedByAnonymous()` too). Without a causer, Spatie decides.
-- `->withMessage('…')` is for the next operation only.
-- `->inLog('audit')` writes the entries of the instance in another log.
-- `->withoutColumns(['granted_by'])` leaves more columns out of the rows.
-- When Spatie is disabled, the operation runs and nothing is written.
-
-</details>
-
-<details>
-<summary>Query the entries of a model</summary>
-
-```php
-use Zairakai\LaravelActivity\Traits\TraceActivities;
-
-$user->activities()->on()->get();       // its relations changed
-$user->activities()->by()->get();       // caused by the user
-$user->activities()->all();             // both
-$role->activities()->related()->get();  // where the role was attached or detached, on any user
-```
-
-`related()` filters on the `log_name` (indexed) before it reads the JSON, so it does not find the entries written with `->inLog()` in another log. On a big table, an index on the JSON paths of your database helps.
-
-</details>
 
 ## Development
 
@@ -151,7 +73,7 @@ Contributions are welcome. Please read [CONTRIBUTING.md][contributing] for the p
 [![Security Policy][security-badge]][security]
 [![Issues][issues-badge]][issues]
 
-**Made with ❤️ by [Zairakai][ecosystem]**
+**Made by [Zairakai][ecosystem]**
 
 <!-- Reference Links -->
 [pipeline-main-badge]: https://gitlab.com/zairakai/php-packages/laravel-activity/badges/main/pipeline.svg?ignore_skipped=true&key_text=Main
@@ -182,7 +104,6 @@ Contributions are welcome. Please read [CONTRIBUTING.md][contributing] for the p
 [ecosystem]: https://gitlab.com/zairakai
 [contributing]: ./CONTRIBUTING.md
 [dev-tools]: https://gitlab.com/zairakai/php-packages/laravel-dev-tools
-[activitylog-upgrading]: https://github.com/spatie/laravel-activitylog/blob/main/UPGRADING.md
 [docs]: https://laravel-activity-a54436.gitlab.io
 [docs-badge]: https://img.shields.io/badge/docs-online-blue
 [stats-card]: https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/projects/laravel-activity.svg
