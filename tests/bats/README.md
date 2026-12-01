@@ -4,7 +4,7 @@ This directory contains the BATS (Bash Automated Testing System) test suite for 
 
 **Location:** `tests/bats/` (separated from PHPUnit tests in `tests/Feature/` and `tests/Unit/`)
 
-## 📁 Structure
+## Structure
 
 ```bash
 tests/bats/
@@ -17,7 +17,7 @@ tests/bats/
     └── composer-scripts.bats       # Tests for composer scripts and dev-tools integration
 ```
 
-## 🎯 Test Coverage
+## Test Coverage
 
 ### Unit Tests
 
@@ -41,7 +41,7 @@ tests/bats/
   - Git integration (hooks, repository)
   - Package validation (composer validate, autoload dump)
 
-## 🚀 Running Tests
+## Running Tests
 
 ### Prerequisites
 
@@ -90,7 +90,7 @@ bats tests/bats/unit/package-structure.bats --verbose
 bats tests/bats/unit/package-structure.bats --filter "composer.json"
 ```
 
-## 📝 Writing New Tests
+## Writing New Tests
 
 ### Test File Template
 
@@ -165,7 +165,7 @@ $VENDOR_BIN                         # vendor/bin/ directory
 $COMPOSER_BIN                       # Composer binary path
 ```
 
-## ✅ Best Practices
+## Best Practices
 
 1. **One Assertion Per Test** (when possible)
 
@@ -218,7 +218,7 @@ $COMPOSER_BIN                       # Composer binary path
    assert_file_exists "${PROJECT_ROOT}/composer.json"
    ```
 
-## 🎨 Test Organization
+## Test Organization
 
 ### Unit Test Strategy
 
@@ -256,7 +256,7 @@ Focus on **package integration** and **tooling**:
 }
 ```
 
-## 🔍 Debugging Tests
+## Debugging Tests
 
 ### Verbose Output
 
@@ -280,7 +280,7 @@ bats tests/bats/unit/package-structure.bats --verbose
 bats tests/bats/unit/package-structure.bats --filter "composer.json"
 ```
 
-## 🐛 Common Issues
+## Common Issues
 
 ### BATS Not Found
 
@@ -312,14 +312,14 @@ chmod +x tests/bats/**/*.bats
 chmod +x tests/bats/helpers/*.bash
 ```
 
-## 📚 Resources
+## Resources
 
 - [BATS Documentation](https://bats-core.readthedocs.io/)
 - [BATS GitHub](https://github.com/bats-core/bats-core)
 - [Laravel Package Development](https://laravel.com/docs/packages)
 - [Spatie Laravel ActivityLog](https://spatie.be/docs/laravel-activitylog)
 
-## 🤝 Contributing
+## Contributing
 
 When adding new functionality:
 
