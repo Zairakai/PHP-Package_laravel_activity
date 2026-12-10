@@ -41,12 +41,12 @@
         "illuminate/contracts": "^12.0 || ^13.0",
         "illuminate/database": "^12.0 || ^13.0",
         "illuminate/support": "^12.0 || ^13.0",
-        "spatie/laravel-activitylog": "^5.1.6"
+        "spatie/laravel-activitylog": "^5.1.7"
     },
     "require-dev": {
         "ergebnis/composer-normalize": "^2.59",
         "orchestra/testbench": "^10.0 || ^11.3.1",
-        "phpunit/phpunit": "^12.5.47",
+        "phpunit/phpunit": "^12.5.48",
         "zairakai/laravel-dev-tools": "^5.8"
     },
     "suggest": {
