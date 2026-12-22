@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://gitlab.com/zairakai/php-packages/laravel-activity/-/raw/main/assets/banner.png" alt="Laravel Activity: the history of the pivot tables of Eloquent relations" width="720">
+  <img src="https://gitlab.com/zairakai/php-packages/laravel-activity/-/raw/main/assets/banner.png" width="720" alt="Laravel Activity: the history of the pivot tables of Eloquent relations" style="display: block; width: 100%; max-width: 720px; margin: 0 auto;">
 </p>
 
 # zairakai/laravel-activity
@@ -28,6 +28,7 @@ Activity logs for the changes of Eloquent many-to-many relationships, built on [
 - **History of the pivot table**: a pivot table has no model, so each entry keeps its rows before and after the change.
 - **Fluent API**: `->activity()` on a `BelongsToMany` or `MorphToMany` relation, then `attach`, `detach`, `sync`, `syncWithoutDetaching`, `toggle` or `updateExistingPivot`.
 - **Built on Spatie**: same causer, log name and enable switch, with the data in `attribute_changes`.
+- **Migrations included**: `php artisan migrate` creates the activity log table, and moves a table of Spatie 4 to Spatie 5.
 - **Safe**: sensitive columns (`password`, `token`…) are never logged, and nothing is logged when nothing changes.
 - **`TraceActivities` trait**: the entries a model caused, the ones on it, and the ones where it is on the other side of a relation.
 
@@ -41,6 +42,14 @@ The [documentation site][docs] has the guides (the requirements, the configurati
 composer require zairakai/laravel-activity
 php artisan vendor:publish --tag=laravel-activity-config   # optional
 ```
+
+## Migrations
+
+The package loads its migrations: the names of the table and of its columns are those of the model of
+`activitylog.activity_model`. An application that has its own activity log migrations removes them.
+
+On a table of the Spatie 4 schema, `attributes` and `old` move from `properties` to `attribute_changes`, and the
+`batch_uuid` column is removed with its values. Set `ACTIVITY_LOAD_MIGRATIONS=false` to manage the table yourself.
 
 ## Development
 
@@ -59,7 +68,17 @@ The configuration of each tool is in `config/dev-tools/`, one file per setting. 
 
 ## Statistics
 
-![Statistics of laravel-activity][stats-card]
+<details>
+<summary>Show the statistics</summary>
+
+<p style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 8px; max-width: 888px; margin: 0 auto;">
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/projects/laravel-activity.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Statistics of laravel-activity" />
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/charts/projects/laravel-activity/activity.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Activity of laravel-activity" />
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/charts/projects/laravel-activity/punch-card.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Punch card of laravel-activity" />
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/charts/projects/laravel-activity/releases.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Releases of laravel-activity" />
+</p>
+
+</details>
 
 ## Contributing
 
@@ -106,4 +125,3 @@ Contributions are welcome. Please read [CONTRIBUTING.md][contributing] for the p
 [dev-tools]: https://gitlab.com/zairakai/php-packages/laravel-dev-tools
 [docs]: https://laravel-activity-a54436.gitlab.io
 [docs-badge]: https://img.shields.io/badge/docs-online-blue
-[stats-card]: https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/projects/laravel-activity.svg
