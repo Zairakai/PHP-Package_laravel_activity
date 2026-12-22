@@ -3,6 +3,10 @@
 declare(strict_types=1);
 
 return [
+    // Run the migrations of the package with `php artisan migrate`: the activity log table, and its upgrades. Turn it
+    // off when the application manages the table itself.
+    'load_migrations' => env('ACTIVITY_LOAD_MIGRATIONS', true),
+
     // Log name of the pivot entries (the log_name column of Spatie, which is indexed). It also narrows the
     // $role->activities()->related() query. Set it to null to use the default log name of Spatie.
     'log_name' => env('ACTIVITY_PIVOT_LOG_NAME', 'pivot'),
