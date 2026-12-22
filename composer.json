@@ -70,6 +70,16 @@
             "ergebnis/composer-normalize": true,
             "zairakai/laravel-dev-tools": true
         },
+        "audit": {
+            "ignore-severity": {
+                "low": {
+                    "apply": "block"
+                },
+                "medium": {
+                    "apply": "block"
+                }
+            }
+        },
         "optimize-autoloader": true,
         "platform": {
             "php": "8.4.1"
