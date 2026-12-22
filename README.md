@@ -28,6 +28,7 @@ Activity logs for the changes of Eloquent many-to-many relationships, built on [
 - **History of the pivot table**: a pivot table has no model, so each entry keeps its rows before and after the change.
 - **Fluent API**: `->activity()` on a `BelongsToMany` or `MorphToMany` relation, then `attach`, `detach`, `sync`, `syncWithoutDetaching`, `toggle` or `updateExistingPivot`.
 - **Built on Spatie**: same causer, log name and enable switch, with the data in `attribute_changes`.
+- **Migrations included**: `php artisan migrate` creates the activity log table, and moves a table of Spatie 4 to Spatie 5.
 - **Safe**: sensitive columns (`password`, `token`…) are never logged, and nothing is logged when nothing changes.
 - **`TraceActivities` trait**: the entries a model caused, the ones on it, and the ones where it is on the other side of a relation.
 
@@ -41,6 +42,14 @@ The [documentation site][docs] has the guides (the requirements, the configurati
 composer require zairakai/laravel-activity
 php artisan vendor:publish --tag=laravel-activity-config   # optional
 ```
+
+## Migrations
+
+The package loads its migrations: the names of the table and of its columns are those of the model of
+`activitylog.activity_model`. An application that has its own activity log migrations removes them.
+
+On a table of the Spatie 4 schema, `attributes` and `old` move from `properties` to `attribute_changes`, and the
+`batch_uuid` column is removed with its values. Set `ACTIVITY_LOAD_MIGRATIONS=false` to manage the table yourself.
 
 ## Development
 

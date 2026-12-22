@@ -4,5 +4,6 @@ includes:
 
 parameters:
   paths:
+    - ../../database
     - ../../src
     - ../../tests

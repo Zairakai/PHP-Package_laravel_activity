@@ -25,6 +25,10 @@ class LaravelActivityServiceProvider extends ServiceProvider
     {
         $this->registerPivotActivityMacro();
 
+        if (false !== config('laravel-activity.load_migrations', true)) {
+            $this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
+        }
+
         if ($this->app->runningInConsole()) {
             $this->publishes([
                 __DIR__ . '/../config/laravel-activity.php' => config_path('laravel-activity.php'),
