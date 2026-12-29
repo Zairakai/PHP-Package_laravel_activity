@@ -47,7 +47,7 @@
         "ergebnis/composer-normalize": "^2.59",
         "orchestra/testbench": "^10.0 || ^11.5.1",
         "phpunit/phpunit": "^12.5.51",
-        "zairakai/laravel-dev-tools": "^5.12.1"
+        "zairakai/laravel-dev-tools": "^5.13.0"
     },
     "suggest": {
         "ergebnis/composer-normalize": "Automated composer.json normalization"
